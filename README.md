@@ -78,6 +78,10 @@ Open `http://localhost:5173`.
 
 The partner commits the receipt before the first response is deliberately lost. The sender therefore records a timeout, not proof that delivery failed.
 
+## Demo video
+
+[Watch the Pathway Relay demo](https://drive.google.com/file/d/1vQ8q9mZGbHTRrJQuMfCCMlaNwg7z7Zcf/view?usp=sharing)
+
 ## API
 
 - `POST /referrals`
