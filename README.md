@@ -127,9 +127,9 @@ Backend build: passed
 Backend lint: passed
 ```
 
-## 45-60 second demo script
+Backend unit test screenshot:
 
-"This is Pathway Relay, a small prototype for reliable referral delivery. I create a referral and send it to a mock clinic. The clinic saves it, but I simulate the response getting lost. From the sender's side, the attempt times out, so I retry with the same idempotency key. The partner recognizes the referral and doesn't create a second receipt. You can see two delivery attempts but only one partner receipt. The key idea is that a timeout doesn't prove the partner failed to receive the request, so retries need idempotency and database-level uniqueness."
+![Backend unit test results](docs/backend-unit-tests.png)
 
 ## Limitations
 
