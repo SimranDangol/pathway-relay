@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Scaffold Pathway Relay",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"@nestjs/cli",
+				"new",
+				"backend",
+				"--skip-git",
+				"--package-manager",
+				"npm",
+				"--strict"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

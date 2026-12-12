@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pathway_relay
+      POSTGRES_USER: pathway
+      POSTGRES_PASSWORD: pathway
+    ports:
+      - "5432:5432"
+    volumes:
+      - pathway_relay_postgres:/var/lib/postgresql/data
+
+volumes:
+  pathway_relay_postgres:

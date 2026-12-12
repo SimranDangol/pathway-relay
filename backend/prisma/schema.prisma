@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ReferralStatus {
+  PENDING
+  TIMED_OUT
+  CONFIRMED
+  FAILED
+}
+
+enum DeliveryStatus {
+  PENDING
+  TIMED_OUT
+  CONFIRMED
+  FAILED
+}
+
+model Referral {
+  id                String            @id @default(cuid())
+  patientReference  String
+  partnerId         String            @default("demo-clinic")
+  status            ReferralStatus    @default(PENDING)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  attempts          DeliveryAttempt[]
+  partnerReceipts   PartnerReceipt[]
+
+  @@unique([partnerId, id])
+}
+
+model DeliveryAttempt {
+  id            String         @id @default(cuid())
+  referralId    String
+  referral      Referral       @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  attemptNumber Int
+  status        DeliveryStatus @default(PENDING)
+  idempotencyKey String
+  partnerResponse String?
+  errorMessage  String?
+  createdAt     DateTime       @default(now())
+  completedAt   DateTime?
+
+  @@unique([referralId, attemptNumber])
+}
+
+model PartnerReceipt {
+  id             String   @id @default(cuid())
+  partnerId      String
+  referralId     String
+  referral       Referral @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  idempotencyKey String
+  receivedAt     DateTime @default(now())
+
+  @@unique([partnerId, idempotencyKey])
+  @@unique([partnerId, referralId])
+}
